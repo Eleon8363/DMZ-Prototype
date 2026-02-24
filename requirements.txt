@@ -1,0 +1,264 @@
+www.everlight.com 
+防偽標籤查詢作業流程
+Web Service規格書v2
+2026/02/23
+軟體開發部
+
+
+2 www.everlight.com
+廠商開發示意畫面:刷入QRCODE
+刷入QRCODE按鍵
+APP主畫面
+內部人員登入按鍵
+億光LOGO與
+底圖，放置刷
+入範例圖
+刷入QRCODE
+刷入下張 返回首頁
+刷入下張 返回首頁
+顯示結果
+一般使用者
+右上顯示
+登入者
+億光標籤查詢系統
+顯示聯絡人電話姓名
+一般使用者
+一般使用者
+一般使用者語系:繁體
+左上顯示
+語系
+語系:繁體 語系:繁體
+語系:繁體
+
+
+3 www.everlight.com
+廠商開發示意畫面:內部人員登入
+刷入QRCODE按鍵
+APP主畫面
+內部人員登入按鍵
+億光LOGO與
+底圖，放置刷
+入範例圖
+內部人員登入
+AD帳號
+密碼
+XXXXXX
+XXXXXXXX
+驗證成功
+返回首頁
+驗證失敗
+重新驗證 返回首頁返回首頁
+顯示結果
+成功後要記錄此次
+session ，時效內不
+用在登入
+一般使用者
+億光標籤查詢系統
+一般使用者 帳號:ABX 登出
+一般使用者
+語系:繁體語系:繁體 語系:繁體
+語系:繁體
+
+
+4 www.everlight.com
+廠商開發示意畫面:內部人員顯示
+顯示結果
+刷入下張 返回首頁 刷入下張 返回首頁
+錯誤代碼 :01
+訊息: 二維條碼資料有誤
+序號：BTL250604XXXXX  
+料號：S10C0XXXXX
+品名：A09K-XX-XX
+客戶料號：XXXXXX  
+批次：T250603XXXXX  
+範本：ELXX
+數量：1000
+CAT：XXX  HUE：XXXX  
+REF：XXXXX
+工單：0001043XXXXX  
+列印日期：2025/11/04
+帳號:ABX 登出 帳號:ABX 登出
+登出成功
+返回首頁
+登出
+右上顯示
+登入AD
+登出後，session失
+效為一般使用者
+只顯示
+日期
+一般使用者
+代碼03=>比對標籤資料異常:
+EX料號異常，顯示錯誤的資料
+訊息與正確資料訊息
+序號：BTL250604XXXXX  
+料號：S10C0XXXXX
+品名：A09K-XX-XX
+…………….同PASS畫面
+語系:繁體 語系:繁體 語系:繁體
+
+
+5 www.everlight.com
+廠商開發示意流程:刷入QRCODE
+APP刷入
+QRCODE
+DMZ 網頁處理
+傳入資料
+呼叫AP(億光)
+WebServices
+AP(億光)
+WebServices
+回傳Table
+DMZ 網頁處理
+Table資料
+APP
+顯示資料
+廠商 廠商 廠商
+億光廠商廠商
+DMZ中繼API服務
+處理手機需求
+需區分一般與內部
+人員顯示不同
+
+
+6 www.everlight.com
+廠商開發示意流程:內部人員登入
+APP輸入
+AD帳密
+DMZ 網頁連接
+內部DC驗證
+DC回傳
+驗證結果
+DMZ 網頁
+處理結果
+APP
+顯示資料
+廠商 廠商 億光
+廠商廠商
+成功後要記錄此次
+session ，時效內不
+用在登入
+
+
+7 www.everlight.com
+SLM Web Service 作業流程
+確認資料是
+否正確？
+接收DMZ網站
+傳入字串參數
+NG
+1. 標籤訊息表
+回傳資訊
+定義異常類別
+對應異常代碼
+PASS
+
+
+8 www.everlight.com
+ 網址：https://XX-xx/Everlight/WebService/XXXX.asmx
+ 接口名稱：CheckLabelData
+ 傳入參數：
+• 參數1：QRCODE資料(字串)
+• 參數2：檢查者訊息(TABLE)
+ 回傳資訊：
+• 資訊1：結果代碼(字串)
+• 資訊2：標籤資料(TABLE)
+SLM Web Service 參數定義
+
+
+9 www.everlight.com
+ 傳入參數：QRCODE 
+ 參數1： QRCODE資料不用處理直接傳入字串
+ 範例(STRING):
+• CPN:;CNAME:;PN:H11000xxxx;NAME:ELUAxxxxOGB-
+P8090U2324xxxx-
+VD1M;QTY:400;CAT:U2;HUE:U38;REF:3032;LOTNO:Y250617;REFER
+ENCE:BYL250806xxxxx;MSL-1;
+ 參數2：檢查者訊息
+SLM Web Service 傳入參數定義
+傳入資料表 欄位名稱 類型 範例
+DeviceId STRING IOS-ABC123
+Os STRING iOS
+AppVersion STRING 1.2.3
+Ip STRING 192.168.1.10
+AD_ACCOUNT STRING XXXXX
+CheckTime STRING 2023/11/18 13:06:41
+Reserve1 STRING
+Reserve2 STRING
+Reserve3 STRING
+Reserve4 STRING
+Reserve5 STRING
+日期格式:
+yyyy/MM/dd
+hh:mm:ss
+
+
+10 www.everlight.com
+ 回傳資訊：
+• 資訊1：結果代碼(字串)，參考代碼定義
+• 資訊2：標籤資料(Table)
+SLM Web Service 回傳參數定義
+輸出資料表 欄位名稱 類型 範例 說明
+REFERENCE STRING BTL250604XXXXX 序號
+TEMPLATE STRING ELXX 範本
+PN STRING S10C0XXXXX 料號
+CPN STRING XXXXXX 客戶品名
+LOTNO STRING T250603XXXXX 批次
+QUANTITY INT 1000 數量
+CAT STRING XXX CAT
+HUE STRING XXXX HUE
+REF STRING XXXXX REF
+WORK_ORDER STRING 0001043XXXXX 工單
+PRINTDATE STRING 2025/11/04 11:33:33 列印日期
+NAME STRING A09K-XX-XX 品名
+RESERVE1 STRING 預留1
+RESERVE2 STRING 預留2
+RESERVE3 STRING 預留3
+RESERVE4 STRING 預留4
+RESERVE5 STRING 預留5
+頁面只顯示
+日期
+
+
+11 www.everlight.com
+ 錯誤訊息定義：一般使用者時，只會顯示PASS/NG
+ 00：無異常(PASS ，內部人員顯示代碼訊息，並顯示TABLE訊息)
+ 01：二維條碼資料有誤(NG，內部人員顯示代碼訊息，不顯示TABLE訊息)
+ 02：輸入的序號不存在(NG，內部人員顯示代碼訊息，不顯示TABLE訊息)
+ 03：比對標籤資料異常: EX料號異常(NG，內部人員顯示代碼訊息，並顯
+示TABLE訊息)
+ 04：預留
+ 05：預留
+ 99：其它，附上程式錯誤訊息(NG，內部人員顯示代碼訊息，不顯示
+TABLE訊息)
+ Session時效定義：
+ 畫面不操作，維持30分鐘就登出(時間變數可調整)
+ 手機關閉APP時登出
+SLM Web Service 代碼定義
+
+
+12 www.everlight.com
+ 億光LOGO與底圖
+ 放置刷入範例圖
+ 聯絡人電話姓名(一般使用者)
+ 聯絡人電話姓名(內部使用者)
+待提供資料
+
+
+13 www.everlight.com
+ 需協助我方建立開發、編譯環境(IOS、安桌
+APP&DMZ中繼API開發環境)
+ 接入我方系統的帳密可由我方修改並打包程式
+(IOS、安桌更新版本帳號密碼)
+代碼轉移
+
+
+14 www.everlight.com
+ 語系可以下拉選擇，繁體中文、簡體中文、英文
+ 大陸安桌需支援华为、小米、OPPO、VIVO、应
+用宝、360、豌豆等應用商店
+相關需求
+
+
+www.everlight.com 
+END

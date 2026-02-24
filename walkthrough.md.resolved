@@ -1,0 +1,35 @@
+# 防偽 WebService APP Prototype Walkthrough
+
+This document showcases the web-based prototype created for the "防偽標籤查詢系統" (Everlight Anti-Counterfeiting System) based on the provided PDF specifications.
+
+## Completed Features
+
+1. **Responsive App UI**: Designed a mobile-first interface enclosed in a device frame for better previewing on desktop browsers.
+2. **State Management**: Implemented mock logic to differentiate between "General Users" (一般使用者) and "Internal Personnel" (內部人員).
+3. **Login Flow**: Added a modal for internal users to log in using an AD Account and Password.
+4. **Scan Simulation**: Created a mock scanning result logic that returns random `PASS` (00) or `NG` (01, 02, 03) results to demonstrate UI changes.
+5. **Live Camera Overlay**: Added a WebRTC-based camera stream integration that triggers when the user hits "Scan QRCODE". It features a 2.5s scanning simulation delay with a UI scanning line visual.
+6. **Role-Based Visualization**:
+   - General Users see simple `PASS/NG` messages.
+   - Internal Personnel see `PASS/NG` plus detailed label data (序號, 料號, 品名, etc.) and specific error descriptions up to error code `03`.
+
+## Demonstration Screenshots
+
+Here is a visual walkthrough of the prototype in action:
+
+````carousel
+![Camera Scanner UI](/C:/Users/2400264/.gemini/antigravity/brain/62783809-cc78-4df7-859a-ee8345284c71/scanner_interface_1771915923763.png)
+<!-- slide -->
+![Main Screen (General User)](/C:/Users/2400264/.gemini/antigravity/brain/62783809-cc78-4df7-859a-ee8345284c71/main_screen_general_user_1771915244755.png)
+<!-- slide -->
+![Scan Result - Admin (PASS with Details)](/C:/Users/2400264/.gemini/antigravity/brain/62783809-cc78-4df7-859a-ee8345284c71/scan_result_admin_with_details_1771915305257.png)
+<!-- slide -->
+![Scan Result - General User (PASS without details)](/C:/Users/2400264/.gemini/antigravity/brain/62783809-cc78-4df7-859a-ee8345284c71/scan_result_general_user_no_details_1771915360734.png)
+````
+
+## Files Delivered
+
+- [requirements.md](file:///c:/Projects/DMZ/requirements.md): System specifications extracted from the PDF.
+- [index.html](file:///c:/Projects/DMZ/index.html): Main markup.
+- [style.css](file:///c:/Projects/DMZ/style.css): Styling and layout.
+- [app.js](file:///c:/Projects/DMZ/app.js): Interaction logic, camera stream (`getUserMedia`), and mocks.

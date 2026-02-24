@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>億光標籤查詢系統</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Icons (Phosphor Icons for a clean, modern look) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header Section -->
+        <header class="app-header">
+            <div class="lang-selector">
+                <i class="ph ph-globe"></i>
+                <select id="langSelect">
+                    <option value="zh-TW">繁體</option>
+                    <option value="zh-CN">简体</option>
+                    <option value="en">EN</option>
+                </select>
+            </div>
+
+            <div class="user-status" id="userStatusContainer">
+                <!-- Varies based on login state -->
+                <span class="user-role" id="userRoleText">一般使用者</span>
+                <button class="btn btn-outline btn-sm hidden" id="logoutBtn">登出</button>
+            </div>
+        </header>
+
+        <!-- Main Screen -->
+        <main class="main-content" id="mainScreen">
+            <div class="logo-container">
+                <div class="logo-placeholder">Everlight Logo</div>
+            </div>
+
+            <div class="scan-demo-area">
+                <div class="scanner-frame">
+                    <i class="ph ph-scan scan-icon-large"></i>
+                    <p>刷入範例圖</p>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <!-- Primary Action -->
+                <button class="btn btn-primary btn-large" id="scanBtn">
+                    <i class="ph ph-barcode"></i> 刷入 QRCODE
+                </button>
+
+                <!-- Secondary Action (Only visible when logged out) -->
+                <button class="btn btn-secondary" id="internalLoginBtn">
+                    <i class="ph ph-user-circle"></i> 內部人員登入
+                </button>
+            </div>
+
+            <div class="contact-info">
+                <p>億光標籤查詢系統</p>
+                <p>聯絡人：王小明 0912-345-678</p>
+            </div>
+        </main>
+
+        <!-- Login Modal (Overlay) -->
+        <div class="modal hidden" id="loginModal">
+            <div class="modal-content">
+                <button class="close-btn" id="closeLoginBtn"><i class="ph ph-x"></i></button>
+                <h2>內部人員登入</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="adAccount">AD 帳號</label>
+                        <input type="text" id="adAccount" placeholder="請輸入帳號" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="adPassword">密碼</label>
+                        <input type="password" id="adPassword" placeholder="請輸入密碼" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-full">登入</button>
+                    <p class="error-msg hidden" id="loginErrorMsg">驗證失敗，請重試。</p>
+                </form>
+            </div>
+        </div>
+
+        <!-- Scanner Screen (Overlay) -->
+        <div class="scanner-screen hidden" id="scannerScreen">
+            <div class="scanner-header">
+                <button class="icon-btn" id="closeScannerBtn"><i class="ph ph-x"></i></button>
+                <h3>掃描 QR CODE</h3>
+                <div style="width: 32px;"></div> <!-- Spacer -->
+            </div>
+            <div class="video-container">
+                <video id="cameraStream" autoplay playsinline></video>
+                <div class="scanner-overlay">
+                    <div class="scanner-guides">
+                        <div class="guide-corner top-left"></div>
+                        <div class="guide-corner top-right"></div>
+                        <div class="guide-corner bottom-left"></div>
+                        <div class="guide-corner bottom-right"></div>
+                    </div>
+                    <div class="scan-line"></div>
+                </div>
+            </div>
+            <p class="scan-instruction">請將條碼對準框內，系統會自動掃描</p>
+        </div>
+
+        <!-- Result Screen (Replaces Main Content) -->
+        <div class="result-screen hidden" id="resultScreen">
+            <div class="result-header">
+                <h2 id="resultTitle" class="result-pass">驗證成功</h2>
+                <p id="resultMsg">PASS</p>
+            </div>
+
+            <!-- Detail Table (Only for Internal Users) -->
+            <div class="result-details hidden" id="resultDetails">
+                <h3>標籤詳細資訊</h3>
+                <table class="data-table">
+                    <tbody>
+                        <tr>
+                            <th>序號</th>
+                            <td>BTL250604XXXXX</td>
+                        </tr>
+                        <tr>
+                            <th>料號</th>
+                            <td>S10C0XXXXX</td>
+                        </tr>
+                        <tr>
+                            <th>品名</th>
+                            <td>A09K-XX-XX</td>
+                        </tr>
+                        <tr>
+                            <th>客戶料號</th>
+                            <td>XXXXXX</td>
+                        </tr>
+                        <tr>
+                            <th>批次</th>
+                            <td>T250603XXXXX</td>
+                        </tr>
+                        <tr>
+                            <th>範本</th>
+                            <td>ELXX</td>
+                        </tr>
+                        <tr>
+                            <th>數量</th>
+                            <td>1000</td>
+                        </tr>
+                        <tr>
+                            <th>CAT</th>
+                            <td>XXX</td>
+                        </tr>
+                        <tr>
+                            <th>HUE</th>
+                            <td>XXXX</td>
+                        </tr>
+                        <tr>
+                            <th>REF</th>
+                            <td>XXXXX</td>
+                        </tr>
+                        <tr>
+                            <th>工單</th>
+                            <td>0001043XXXXX</td>
+                        </tr>
+                        <tr>
+                            <th>列印日期</th>
+                            <td>2025/11/04</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Error Details (Only for Internal Users on specific NG) -->
+            <div class="result-error-details hidden" id="resultErrorDetails">
+                <div class="error-box">
+                    <strong>錯誤代碼: 03</strong>
+                    <p>比對標籤資料異常: EX料號異常，顯示錯誤的資料訊息與正確資料訊息。</p>
+                </div>
+            </div>
+
+            <div class="result-actions">
+                <button class="btn btn-primary" id="scanNextBtn">刷入下張</button>
+                <button class="btn btn-outline" id="backHomeBtn">返回首頁</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
